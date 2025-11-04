@@ -1,0 +1,2413 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Challenge</title>
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #6c757d;
+            --accent-color: #28a745;
+            --text-color: #000000;
+            --light-color: #ffffff;
+            --border-radius: 8px;
+            --box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary-color), #0056b3);
+            color: var(--text-color);
+            min-height: 100vh;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background-color: var(--light-color);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+            border: 1px solid #e0e0e0;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+        }
+
+        h1, h2, h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: none;
+            border-radius: var(--border-radius);
+            background: var(--primary-color);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #0056b3;
+            transform: scale(1.02);
+        }
+
+        .btn-secondary {
+            background: var(--secondary-color);
+        }
+
+        .btn-secondary:hover {
+            background: #545b62;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .btn-success {
+            background: var(--accent-color);
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .btn-warning {
+            background: #ffc107;
+            color: #000;
+        }
+
+        .btn-warning:hover {
+            background: #e0a800;
+        }
+
+        .btn-info {
+            background: #17a2b8;
+        }
+
+        .btn-info:hover {
+            background: #138496;
+        }
+
+        .btn-small {
+            width: auto;
+            padding: 8px 16px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--text-color);
+        }
+
+        input[type="text"],
+        input[type="password"],
+        input[type="file"],
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+            background: var(--light-color);
+            color: var(--text-color);
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus,
+        textarea:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .avatar-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary-color);
+        }
+
+        .verified-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #007bff;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            border: 2px solid white;
+        }
+
+        .change-avatar-btn {
+            position: absolute;
+            bottom: -5px;
+            right: -5px;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            border: 2px solid white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .change-avatar-btn:hover {
+            background: #0056b3;
+            transform: scale(1.1);
+        }
+
+        .search-results {
+            margin-top: 20px;
+        }
+
+        .user-card {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: var(--border-radius);
+            background-color: #f8f9fa;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid #e0e0e0;
+        }
+
+        .user-card:hover {
+            background-color: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .user-card .avatar {
+            width: 50px;
+            height: 50px;
+        }
+
+        .question-container {
+            margin-bottom: 20px;
+        }
+
+        .question {
+            font-size: 22px;
+            margin-bottom: 20px;
+            text-align: center;
+            color: var(--text-color);
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .option {
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: var(--border-radius);
+            background-color: var(--light-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-size: 18px;
+            color: var(--text-color);
+        }
+
+        .option:hover {
+            border-color: var(--primary-color);
+            background-color: #f0f8ff;
+        }
+
+        .option.correct {
+            background-color: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+
+        .option.incorrect {
+            background-color: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+
+        .explanation {
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: var(--border-radius);
+            background-color: #e9ecef;
+            font-size: 18px;
+            line-height: 1.6;
+            color: var(--text-color);
+        }
+
+        .level-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--text-color);
+        }
+
+        .progress-bar {
+            height: 10px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: var(--primary-color);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .stat {
+            flex: 1;
+            padding: 10px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--secondary-color);
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: var(--border-radius);
+            background-color: #28a745;
+            color: white;
+            box-shadow: var(--box-shadow);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+
+        .notification.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .notification.error {
+            background-color: #dc3545;
+        }
+
+        .logout-container {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+
+        .profile-screen {
+            text-align: center;
+        }
+
+        .profile-avatar-container {
+            position: relative;
+            display: inline-block;
+            margin: 0 auto 20px;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary-color);
+        }
+
+        .profile-verified-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #007bff;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            border: 3px solid white;
+        }
+
+        .profile-change-avatar-btn {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            border: 3px solid white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .profile-change-avatar-btn:hover {
+            background: #0056b3;
+            transform: scale(1.1);
+        }
+
+        .profile-stats {
+            margin: 20px 0;
+        }
+
+        .bio {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: var(--border-radius);
+            text-align: left;
+        }
+
+        .confirmation-dialog {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .confirmation-dialog.show {
+            display: flex;
+        }
+
+        .confirmation-content {
+            background: var(--light-color);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .confirmation-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .confirmation-buttons .btn {
+            flex: 1;
+        }
+
+        .follow-stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0;
+        }
+
+        .follow-stat {
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .follow-stat:hover {
+            transform: scale(1.05);
+        }
+
+        .follow-count {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .follow-label {
+            font-size: 14px;
+            color: var(--secondary-color);
+        }
+
+        .follow-btn {
+            width: auto;
+            margin: 10px auto;
+            padding: 8px 20px;
+        }
+
+        .follow-btn.following {
+            background: var(--secondary-color);
+        }
+
+        .suggestions-container {
+            margin-top: 20px;
+        }
+
+        .suggestion-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: var(--border-radius);
+            background-color: #f8f9fa;
+            border: 1px solid #e0e0e0;
+        }
+
+        .suggestion-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .suggestion-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .suggestion-btn {
+            padding: 6px 12px;
+            font-size: 14px;
+            width: auto;
+        }
+
+        .followers-list, .following-list {
+            margin-top: 20px;
+        }
+
+        .hidden-input {
+            display: none;
+        }
+
+        .change-photo-btn {
+            background: #17a2b8;
+            margin: 10px auto;
+        }
+
+        .change-photo-btn:hover {
+            background: #138496;
+        }
+
+        .edit-profile-btn {
+            background: #6c757d;
+            margin: 10px auto;
+        }
+
+        .edit-profile-btn:hover {
+            background: #545b62;
+        }
+
+        .message-btn {
+            background: #28a745;
+            margin: 10px auto;
+        }
+
+        .message-btn:hover {
+            background: #218838;
+        }
+
+        .friends-list {
+            margin-top: 20px;
+        }
+
+        .friend-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: var(--border-radius);
+            background-color: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .friend-card:hover {
+            background-color: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .friend-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .friend-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .last-message {
+            color: #6c757d;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .message-time {
+            color: #6c757d;
+            font-size: 12px;
+        }
+
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 500px;
+            border: 1px solid #e0e0e0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            background: #f8f9fa;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            padding: 10px 15px;
+            border-radius: 20px;
+            max-width: 70%;
+            word-wrap: break-word;
+        }
+
+        .message.sent {
+            background: var(--primary-color);
+            color: white;
+            margin-left: auto;
+            border-bottom-right-radius: 5px;
+        }
+
+        .message.received {
+            background: white;
+            color: var(--text-color);
+            border: 1px solid #e0e0e0;
+            border-bottom-left-radius: 5px;
+        }
+
+        .chat-input-container {
+            display: flex;
+            padding: 15px;
+            background: white;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            margin-right: 10px;
+        }
+
+        .send-btn {
+            padding: 10px 20px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .admin-user-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: var(--border-radius);
+            background-color: #f8f9fa;
+            border: 1px solid #e0e0e0;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .banned-screen {
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .banned-icon {
+            font-size: 64px;
+            color: #dc3545;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .options {
+                grid-template-columns: 1fr;
+            }
+            
+            .logout-container {
+                position: relative;
+                top: 0;
+                right: 0;
+                margin-bottom: 15px;
+                text-align: center;
+            }
+            
+            .profile-header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .message {
+                max-width: 85%;
+            }
+        }
+
+        body[dir="ltr"] {
+            text-align: left;
+        }
+        
+        .proceed-btn {
+            margin-top: 20px;
+            max-width: 300px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Banned Screen -->
+        <div id="bannedScreen" class="card hidden banned-screen">
+            <div class="banned-icon">🚫</div>
+            <h1>Account Banned</h1>
+            <p>Your account has been permanently deleted by an administrator.</p>
+            <button id="proceedToLoginFromBan" class="btn proceed-btn">Continue to Login</button>
+        </div>
+
+        <!-- Login Screen -->
+        <div id="loginScreen" class="card">
+            <h1 id="loginTitle">Login</h1>
+            <div class="form-group">
+                <button id="createAccountBtn" class="btn">Create New Account</button>
+                <button id="loginExistingBtn" class="btn btn-secondary">Login with Existing Account</button>
+            </div>
+
+            <!-- Create Account Form -->
+            <div id="createAccountForm" class="hidden">
+                <h2 id="createAccountTitle">Create New Account</h2>
+                <div class="form-group">
+                    <label for="newUsername" id="newUsernameLabel">Username:</label>
+                    <input type="text" id="newUsername" placeholder="Enter username">
+                </div>
+                <div class="form-group">
+                    <label for="newPassword" id="newPasswordLabel">Password:</label>
+                    <input type="password" id="newPassword" placeholder="Enter password">
+                </div>
+                <button id="createAccountSubmit" class="btn">Create Account</button>
+                <button id="backToLoginFromCreate" class="btn btn-secondary">Back</button>
+            </div>
+
+            <!-- Login Form -->
+            <div id="loginForm" class="hidden">
+                <h2 id="loginFormTitle">Login</h2>
+                <div class="form-group">
+                    <label for="username" id="usernameLabel">Username:</label>
+                    <input type="text" id="username" placeholder="Enter username">
+                </div>
+                <div class="form-group">
+                    <label for="password" id="passwordLabel">Password:</label>
+                    <input type="password" id="password" placeholder="Enter password">
+                </div>
+                <button id="loginSubmit" class="btn">Login</button>
+                <button id="backToLoginFromLogin" class="btn btn-secondary">Back</button>
+            </div>
+        </div>
+
+        <!-- Main Menu -->
+        <div id="mainMenu" class="card hidden">
+            <div class="profile-header">
+                <div class="user-info">
+                    <div class="avatar-container">
+                        <img id="userAvatar" class="avatar" src="" alt="User profile picture">
+                        <div id="userVerifiedBadge" class="verified-badge hidden">✓</div>
+                        <div class="change-avatar-btn" id="changeAvatarBtn" title="Change profile picture">
+                            📷
+                        </div>
+                    </div>
+                    <div>
+                        <h3 id="welcomeMessage">Welcome, <span id="displayUsername"></span></h3>
+                        <p id="userLevel">Highest Level: <span id="highestLevel">0</span></p>
+                    </div>
+                </div>
+                <div class="logout-container">
+                    <button id="logoutBtn" class="btn btn-danger btn-small">Logout</button>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-value" id="totalQuestions">0</div>
+                    <div class="stat-label" id="questionsLabel">Questions Answered</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="correctAnswers">0</div>
+                    <div class="stat-label" id="correctLabel">Correct Answers</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="successRate">0%</div>
+                    <div class="stat-label" id="rateLabel">Success Rate</div>
+                </div>
+            </div>
+
+            <!-- Follow stats in main menu -->
+            <div class="follow-stats">
+                <div class="follow-stat" id="myFollowersStat">
+                    <div class="follow-count" id="myFollowersCount">0</div>
+                    <div class="follow-label" id="myFollowersLabel">Followers</div>
+                </div>
+                <div class="follow-stat" id="myFollowingStat">
+                    <div class="follow-count" id="myFollowingCount">0</div>
+                    <div class="follow-label" id="myFollowingLabel">Following</div>
+                </div>
+            </div>
+
+            <button id="searchBtn" class="btn">Search Accounts</button>
+            <button id="testBtn" class="btn">Math Test</button>
+            <button id="friendsBtn" class="btn btn-success">Friends</button>
+            
+            <!-- Follow suggestions in main menu -->
+            <div class="suggestions-container">
+                <h3 id="suggestionsTitle">Follow Suggestions</h3>
+                <div id="suggestionsList"></div>
+            </div>
+        </div>
+
+        <!-- Search Screen -->
+        <div id="searchScreen" class="card hidden">
+            <h2 id="searchTitle">Search Accounts</h2>
+            <div class="form-group">
+                <input type="text" id="searchInput" placeholder="Type username to search">
+            </div>
+            <button id="searchSubmit" class="btn">Search</button>
+            <div id="searchResults" class="search-results"></div>
+            <button id="backToMenuFromSearch" class="btn btn-secondary">Back to Main Menu</button>
+        </div>
+
+        <!-- Profile Screen - Modified -->
+        <div id="profileScreen" class="card hidden profile-screen">
+            <h2 id="profileTitle">Profile</h2>
+            <div class="profile-avatar-container">
+                <img id="profileAvatar" class="profile-avatar" src="" alt="User profile picture">
+                <div id="profileVerifiedBadge" class="profile-verified-badge hidden">✓</div>
+                <div class="profile-change-avatar-btn" id="profileChangeAvatarBtn" title="Change profile picture" style="display: none;">
+                    📷
+                </div>
+            </div>
+            <h3 id="profileUsername"></h3>
+            
+            <!-- Follow stats -->
+            <div class="follow-stats">
+                <div class="follow-stat" id="profileFollowersStat">
+                    <div class="follow-count" id="profileFollowersCount">0</div>
+                    <div class="follow-label" id="profileFollowersLabel">Followers</div>
+                </div>
+                <div class="follow-stat" id="profileFollowingStat">
+                    <div class="follow-count" id="profileFollowingCount">0</div>
+                    <div class="follow-label" id="profileFollowingLabel">Following</div>
+                </div>
+            </div>
+
+            <div class="profile-stats">
+                <p id="profileLevel">Highest Level: <span id="profileHighestLevel">0</span></p>
+                <p id="profileJoinDate">Join Date: <span id="profileCreatedAt"></span></p>
+            </div>
+
+            <!-- Bio section -->
+            <div class="bio" id="profileBio" style="display: none;">
+                <h4>About Me</h4>
+                <p id="bioText"></p>
+            </div>
+
+            <!-- Follow button and change photo button -->
+            <button id="followBtn" class="btn follow-btn">Follow</button>
+            <button id="messageBtn" class="btn message-btn" style="display: none;">Message</button>
+            <button id="changePhotoBtn" class="btn change-photo-btn" style="display: none;">Change Profile Picture</button>
+            <button id="editProfileBtn" class="btn edit-profile-btn" style="display: none;">Edit Profile</button>
+            <input type="file" id="photoInput" class="hidden-input" accept="image/*">
+            <button id="backToSearchFromProfile" class="btn btn-secondary">Back to Search Results</button>
+        </div>
+
+        <!-- Edit Profile Screen -->
+        <div id="editProfileScreen" class="card hidden">
+            <h2>Edit Profile</h2>
+            <div class="form-group">
+                <label for="bioInput">Bio:</label>
+                <textarea id="bioInput" placeholder="Tell us about yourself..."></textarea>
+            </div>
+            <button id="saveBioBtn" class="btn btn-success">Save Bio</button>
+            <button id="adminAccessBtn" class="btn btn-warning">Admin Access</button>
+            <button id="backToProfileFromEdit" class="btn btn-secondary">Back to Profile</button>
+        </div>
+
+        <!-- Admin Access Screen -->
+        <div id="adminAccessScreen" class="card hidden">
+            <h2>Admin Access</h2>
+            <div class="form-group">
+                <label for="adminCodeInput">Enter Admin Code:</label>
+                <input type="text" id="adminCodeInput" placeholder="Enter admin code">
+            </div>
+            <button id="submitAdminCodeBtn" class="btn btn-danger">Submit Code</button>
+            <button id="backToEditFromAdmin" class="btn btn-secondary">Back</button>
+        </div>
+
+        <!-- Admin Panel Screen -->
+        <div id="adminPanelScreen" class="card hidden">
+            <h2>Admin Panel</h2>
+            <div class="form-group">
+                <input type="text" id="adminSearchInput" placeholder="Search users...">
+            </div>
+            <button id="adminSearchBtn" class="btn">Search</button>
+            <div id="adminUsersList" class="search-results"></div>
+            <button id="backToEditFromPanel" class="btn btn-secondary">Back</button>
+        </div>
+
+        <!-- Friends Screen -->
+        <div id="friendsScreen" class="card hidden">
+            <h2>Friends</h2>
+            <div id="friendsList" class="friends-list"></div>
+            <button id="backToMenuFromFriends" class="btn btn-secondary">Back to Main Menu</button>
+        </div>
+
+        <!-- Chat Screen -->
+        <div id="chatScreen" class="card hidden">
+            <h2 id="chatWithUser">Chat with <span id="chatUserName"></span></h2>
+            <div class="chat-container">
+                <div class="chat-header">
+                    <h3 id="chatHeaderName"></h3>
+                </div>
+                <div class="chat-messages" id="chatMessages"></div>
+                <div class="chat-input-container">
+                    <input type="text" class="chat-input" id="chatInput" placeholder="Type a message...">
+                    <button class="send-btn" id="sendMessageBtn">Send</button>
+                </div>
+            </div>
+            <button id="backToFriendsFromChat" class="btn btn-secondary">Back to Friends</button>
+        </div>
+
+        <!-- Followers Screen -->
+        <div id="followersScreen" class="card hidden">
+            <h2 id="followersTitle">Followers</h2>
+            <div id="followersList" class="followers-list"></div>
+            <button id="backToMenuFromFollowers" class="btn btn-secondary">Back to Main Menu</button>
+        </div>
+
+        <!-- Following Screen -->
+        <div id="followingScreen" class="card hidden">
+            <h2 id="followingTitle">Following</h2>
+            <div id="followingList" class="following-list"></div>
+            <button id="backToMenuFromFollowing" class="btn btn-secondary">Back to Main Menu</button>
+        </div>
+
+        <!-- Test Screen -->
+        <div id="testScreen" class="card hidden">
+            <h2 id="testTitle">Math Test</h2>
+            <div class="level-info">
+                <div id="currentLevel">Level: <span id="levelNumber">1</span></div>
+                <div id="questionCount">Question: <span id="questionNumber">1</span>/5</div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress" id="questionProgress"></div>
+            </div>
+            <div class="question-container">
+                <div class="question" id="mathQuestion"></div>
+                <div class="options" id="optionsContainer"></div>
+                <div class="explanation hidden" id="explanation"></div>
+            </div>
+            <button id="nextQuestionBtn" class="btn hidden">Next Question</button>
+            <button id="backToMenuFromTest" class="btn btn-secondary">Back to Main Menu</button>
+        </div>
+    </div>
+
+    <!-- Confirmation Dialog -->
+    <div id="confirmationDialog" class="confirmation-dialog">
+        <div class="confirmation-content">
+            <h3 id="confirmationTitle">Confirm Logout</h3>
+            <p id="confirmationMessage">Are you sure you want to logout?</p>
+            <div class="confirmation-buttons">
+                <button id="confirmLogout" class="btn btn-danger">Yes</button>
+                <button id="cancelLogout" class="btn btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <script>
+        // English texts only
+        const texts = {
+            loginTitle: "Login",
+            createAccount: "Create New Account",
+            loginExisting: "Login with Existing Account",
+            createAccountTitle: "Create New Account",
+            newUsernameLabel: "Username:",
+            newPasswordLabel: "Password:",
+            createAccountSubmit: "Create Account",
+            back: "Back",
+            loginFormTitle: "Login",
+            usernameLabel: "Username:",
+            passwordLabel: "Password:",
+            loginSubmit: "Login",
+            welcome: "Welcome,",
+            highestLevel: "Highest Level:",
+            logout: "Logout",
+            questionsAnswered: "Questions Answered",
+            correctAnswers: "Correct Answers",
+            successRate: "Success Rate",
+            searchAccounts: "Search Accounts",
+            mathTest: "Math Test",
+            searchTitle: "Search Accounts",
+            searchPlaceholder: "Type username to search",
+            search: "Search",
+            backToMain: "Back to Main Menu",
+            testTitle: "Math Test",
+            level: "Level:",
+            question: "Question:",
+            nextQuestion: "Next Question",
+            noUsersFound: "No users found",
+            user: "User",
+            levelReached: "Level reached:",
+            correct: "Correct!",
+            incorrect: "Incorrect!",
+            explanation: "Explanation:",
+            profileTitle: "Profile",
+            joinDate: "Join Date:",
+            backToSearch: "Back to Search Results",
+            logoutConfirm: "Confirm Logout",
+            logoutMessage: "Are you sure you want to logout?",
+            confirm: "Yes",
+            cancel: "Cancel",
+            followers: "Followers",
+            following: "Following",
+            follow: "Follow",
+            unfollow: "Unfollow",
+            followingStatus: "Following",
+            suggestionsTitle: "Follow Suggestions",
+            followSuccess: "Followed successfully!",
+            unfollowSuccess: "Unfollowed successfully!",
+            followersTitle: "Followers",
+            followingTitle: "Following",
+            noFollowers: "No followers",
+            noFollowing: "Not following anyone",
+            changePhoto: "Change Profile Picture",
+            photoChanged: "Profile picture changed successfully!"
+        };
+
+        // Application state
+        let currentUser = null;
+        let currentLevel = 1;
+        let currentQuestion = 1;
+        let currentQuestionData = null;
+        let userStats = {
+            totalQuestions: 0,
+            correctAnswers: 0
+        };
+        let viewedProfile = null;
+        let chatWithUser = null;
+
+        // DOM elements
+        const bannedScreen = document.getElementById('bannedScreen');
+        const loginScreen = document.getElementById('loginScreen');
+        const mainMenu = document.getElementById('mainMenu');
+        const searchScreen = document.getElementById('searchScreen');
+        const profileScreen = document.getElementById('profileScreen');
+        const editProfileScreen = document.getElementById('editProfileScreen');
+        const adminAccessScreen = document.getElementById('adminAccessScreen');
+        const adminPanelScreen = document.getElementById('adminPanelScreen');
+        const friendsScreen = document.getElementById('friendsScreen');
+        const chatScreen = document.getElementById('chatScreen');
+        const followersScreen = document.getElementById('followersScreen');
+        const followingScreen = document.getElementById('followingScreen');
+        const testScreen = document.getElementById('testScreen');
+        const notification = document.getElementById('notification');
+        const confirmationDialog = document.getElementById('confirmationDialog');
+        const confirmLogoutBtn = document.getElementById('confirmLogout');
+        const cancelLogoutBtn = document.getElementById('cancelLogout');
+        const changePhotoBtn = document.getElementById('changePhotoBtn');
+        const photoInput = document.getElementById('photoInput');
+        const changeAvatarBtn = document.getElementById('changeAvatarBtn');
+        const profileChangeAvatarBtn = document.getElementById('profileChangeAvatarBtn');
+
+        // Initialize the app
+        function initApp() {
+            setupFollowSystem();
+            setupMessagingSystem();
+            
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                
+                // Check if user is banned
+                const bannedUsers = JSON.parse(localStorage.getItem('bannedUsers') || '[]');
+                if (bannedUsers.includes(currentUser.username)) {
+                    showScreen(bannedScreen);
+                    return;
+                }
+                
+                loadUserData();
+                showScreen(mainMenu);
+                updateUI();
+                updateFollowSuggestions();
+            } else {
+                showScreen(loginScreen);
+            }
+
+            setupEventListeners();
+            setupFollowEventListeners();
+        }
+
+        // Set up event listeners
+        function setupEventListeners() {
+            // Banned screen
+            document.getElementById('proceedToLoginFromBan').addEventListener('click', function() {
+                currentUser = null;
+                localStorage.removeItem('currentUser');
+                showScreen(loginScreen);
+            });
+
+            // Login screen buttons
+            document.getElementById('createAccountBtn').addEventListener('click', showCreateAccountForm);
+            document.getElementById('loginExistingBtn').addEventListener('click', showLoginForm);
+            document.getElementById('createAccountSubmit').addEventListener('click', createAccount);
+            document.getElementById('loginSubmit').addEventListener('click', login);
+            document.getElementById('backToLoginFromCreate').addEventListener('click', backToLoginFromCreate);
+            document.getElementById('backToLoginFromLogin').addEventListener('click', backToLoginFromLogin);
+
+            // Main menu buttons
+            document.getElementById('searchBtn').addEventListener('click', showSearchScreen);
+            document.getElementById('testBtn').addEventListener('click', startTest);
+            document.getElementById('friendsBtn').addEventListener('click', showFriendsScreen);
+            document.getElementById('logoutBtn').addEventListener('click', showLogoutConfirmation);
+
+            // Search screen buttons
+            document.getElementById('searchSubmit').addEventListener('click', searchUsers);
+            document.getElementById('backToMenuFromSearch').addEventListener('click', backToMenuFromSearch);
+
+            // Profile screen buttons
+            document.getElementById('backToSearchFromProfile').addEventListener('click', backToSearchFromProfile);
+            document.getElementById('editProfileBtn').addEventListener('click', showEditProfileScreen);
+            document.getElementById('messageBtn').addEventListener('click', startChat);
+
+            // Edit profile screen buttons
+            document.getElementById('saveBioBtn').addEventListener('click', saveBio);
+            document.getElementById('adminAccessBtn').addEventListener('click', showAdminAccessScreen);
+            document.getElementById('backToProfileFromEdit').addEventListener('click', backToProfileFromEdit);
+
+            // Admin access screen buttons
+            document.getElementById('submitAdminCodeBtn').addEventListener('click', submitAdminCode);
+            document.getElementById('backToEditFromAdmin').addEventListener('click', backToEditFromAdmin);
+
+            // Admin panel screen buttons
+            document.getElementById('adminSearchBtn').addEventListener('click', adminSearchUsers);
+            document.getElementById('backToEditFromPanel').addEventListener('click', backToEditFromPanel);
+
+            // Friends screen buttons
+            document.getElementById('backToMenuFromFriends').addEventListener('click', backToMenuFromFriends);
+
+            // Chat screen buttons
+            document.getElementById('sendMessageBtn').addEventListener('click', sendMessage);
+            document.getElementById('chatInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+            document.getElementById('backToFriendsFromChat').addEventListener('click', backToFriendsFromChat);
+
+            // Test screen buttons
+            document.getElementById('nextQuestionBtn').addEventListener('click', nextQuestion);
+            document.getElementById('backToMenuFromTest').addEventListener('click', backToMenuFromTest);
+
+            // Confirmation dialog buttons
+            confirmLogoutBtn.addEventListener('click', logout);
+            cancelLogoutBtn.addEventListener('click', hideLogoutConfirmation);
+
+            // Photo change buttons
+            changePhotoBtn.addEventListener('click', function() {
+                photoInput.click();
+            });
+
+            changeAvatarBtn.addEventListener('click', function() {
+                photoInput.click();
+            });
+
+            profileChangeAvatarBtn.addEventListener('click', function() {
+                photoInput.click();
+            });
+
+            photoInput.addEventListener('change', function(event) {
+                const file = event.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        currentUser.avatar = e.target.result;
+                        
+                        const existingUsers = JSON.parse(localStorage.getItem('users') || '{}');
+                        existingUsers[currentUser.username].avatar = e.target.result;
+                        localStorage.setItem('users', JSON.stringify(existingUsers));
+                        localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                        
+                        document.getElementById('userAvatar').src = e.target.result;
+                        if (viewedProfile && viewedProfile.username === currentUser.username) {
+                            document.getElementById('profileAvatar').src = e.target.result;
+                        }
+                        
+                        showNotification(texts.photoChanged);
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+
+        // Setup follow event listeners
+        function setupFollowEventListeners() {
+            document.getElementById('followBtn').addEventListener('click', function() {
+                if (viewedProfile) {
+                    if (isFollowing(viewedProfile.username)) {
+                        unfollowUser(viewedProfile.username);
+                    } else {
+                        followUser(viewedProfile.username);
+                    }
+                    updateProfileScreen();
+                    updateMainMenuFollowStats();
+                    updateFollowSuggestions();
+                }
+            });
+
+            document.getElementById('myFollowersStat').addEventListener('click', showMyFollowers);
+            document.getElementById('myFollowingStat').addEventListener('click', showMyFollowing);
+            document.getElementById('profileFollowersStat').addEventListener('click', showProfileFollowers);
+            document.getElementById('profileFollowingStat').addEventListener('click', showProfileFollowing);
+
+            document.getElementById('backToMenuFromFollowers').addEventListener('click', function() {
+                showScreen(mainMenu);
+            });
+            document.getElementById('backToMenuFromFollowing').addEventListener('click', function() {
+                showScreen(mainMenu);
+            });
+        }
+
+        // Setup messaging system
+        function setupMessagingSystem() {
+            if (!localStorage.getItem('messages')) {
+                localStorage.setItem('messages', JSON.stringify({}));
+            }
+        }
+
+        // Show a specific screen
+        function showScreen(screen) {
+            bannedScreen.classList.add('hidden');
+            loginScreen.classList.add('hidden');
+            mainMenu.classList.add('hidden');
+            searchScreen.classList.add('hidden');
+            profileScreen.classList.add('hidden');
+            editProfileScreen.classList.add('hidden');
+            adminAccessScreen.classList.add('hidden');
+            adminPanelScreen.classList.add('hidden');
+            friendsScreen.classList.add('hidden');
+            chatScreen.classList.add('hidden');
+            followersScreen.classList.add('hidden');
+            followingScreen.classList.add('hidden');
+            testScreen.classList.add('hidden');
+            
+            screen.classList.remove('hidden');
+        }
+
+        // Update UI based on current language
+        function updateUI() {
+            // Update all text elements
+            Object.keys(texts).forEach(key => {
+                const elements = document.querySelectorAll(`[id="${key}"]`);
+                elements.forEach(element => {
+                    if (element.tagName === 'INPUT' && element.type !== 'submit') {
+                        element.placeholder = texts[key];
+                    } else {
+                        element.textContent = texts[key];
+                    }
+                });
+            });
+
+            // Update user-specific elements if logged in
+            if (currentUser) {
+                document.getElementById('displayUsername').textContent = currentUser.username;
+                document.getElementById('highestLevel').textContent = currentUser.highestLevel || 1;
+                document.getElementById('userAvatar').src = currentUser.avatar;
+                
+                document.getElementById('totalQuestions').textContent = userStats.totalQuestions;
+                document.getElementById('correctAnswers').textContent = userStats.correctAnswers;
+                const successRate = userStats.totalQuestions > 0 
+                    ? Math.round((userStats.correctAnswers / userStats.totalQuestions) * 100) 
+                    : 0;
+                document.getElementById('successRate').textContent = `${successRate}%`;
+
+                updateMainMenuFollowStats();
+                
+                // Update verified badge
+                const verifiedBadge = document.getElementById('userVerifiedBadge');
+                if (currentUser.verified) {
+                    verifiedBadge.classList.remove('hidden');
+                } else {
+                    verifiedBadge.classList.add('hidden');
+                }
+            }
+
+            updateProfileScreen();
+        }
+
+        // Update profile screen
+        function updateProfileScreen() {
+            if (viewedProfile) {
+                document.getElementById('profileUsername').textContent = viewedProfile.username;
+                document.getElementById('profileAvatar').src = viewedProfile.avatar;
+                document.getElementById('profileHighestLevel').textContent = viewedProfile.highestLevel || 1;
+                
+                document.getElementById('profileFollowersCount').textContent = getFollowersCount(viewedProfile.username);
+                document.getElementById('profileFollowingCount').textContent = getFollowingCount(viewedProfile.username);
+                
+                const joinDate = new Date(viewedProfile.createdAt);
+                const formattedDate = joinDate.toLocaleDateString('en-US');
+                document.getElementById('profileCreatedAt').textContent = formattedDate;
+
+                // Update bio
+                const bioSection = document.getElementById('profileBio');
+                const bioText = document.getElementById('bioText');
+                if (viewedProfile.bio) {
+                    bioText.textContent = viewedProfile.bio;
+                    bioSection.style.display = 'block';
+                } else {
+                    bioSection.style.display = 'none';
+                }
+
+                // Update verified badge
+                const verifiedBadge = document.getElementById('profileVerifiedBadge');
+                if (viewedProfile.verified) {
+                    verifiedBadge.classList.remove('hidden');
+                } else {
+                    verifiedBadge.classList.add('hidden');
+                }
+
+                const followBtn = document.getElementById('followBtn');
+                const messageBtn = document.getElementById('messageBtn');
+                const changePhotoBtn = document.getElementById('changePhotoBtn');
+                const editProfileBtn = document.getElementById('editProfileBtn');
+                const profileChangeAvatarBtn = document.getElementById('profileChangeAvatarBtn');
+                
+                if (currentUser && currentUser.username === viewedProfile.username) {
+                    followBtn.style.display = 'none';
+                    messageBtn.style.display = 'none';
+                    changePhotoBtn.style.display = 'block';
+                    editProfileBtn.style.display = 'block';
+                    profileChangeAvatarBtn.style.display = 'flex';
+                } else {
+                    followBtn.style.display = 'block';
+                    changePhotoBtn.style.display = 'none';
+                    editProfileBtn.style.display = 'none';
+                    profileChangeAvatarBtn.style.display = 'none';
+                    
+                    // Show message button only if following each other
+                    if (isFollowing(viewedProfile.username) && getFollowers(viewedProfile.username).includes(currentUser.username)) {
+                        messageBtn.style.display = 'block';
+                    } else {
+                        messageBtn.style.display = 'none';
+                    }
+                    
+                    if (isFollowing(viewedProfile.username)) {
+                        followBtn.textContent = texts.unfollow;
+                        followBtn.classList.add('following');
+                    } else {
+                        followBtn.textContent = texts.follow;
+                        followBtn.classList.remove('following');
+                    }
+                }
+            }
+        }
+
+        // Update follow stats in main menu
+        function updateMainMenuFollowStats() {
+            if (currentUser) {
+                document.getElementById('myFollowersCount').textContent = getFollowersCount(currentUser.username);
+                document.getElementById('myFollowingCount').textContent = getFollowingCount(currentUser.username);
+            }
+        }
+
+        // Show create account form
+        function showCreateAccountForm() {
+            document.getElementById('createAccountForm').classList.remove('hidden');
+            document.getElementById('loginExistingBtn').classList.add('hidden');
+            document.getElementById('createAccountBtn').classList.add('hidden');
+        }
+
+        // Show login form
+        function showLoginForm() {
+            document.getElementById('loginForm').classList.remove('hidden');
+            document.getElementById('loginExistingBtn').classList.add('hidden');
+            document.getElementById('createAccountBtn').classList.add('hidden');
+        }
+
+        // Back to login from create account
+        function backToLoginFromCreate() {
+            document.getElementById('createAccountForm').classList.add('hidden');
+            document.getElementById('loginExistingBtn').classList.remove('hidden');
+            document.getElementById('createAccountBtn').classList.remove('hidden');
+        }
+
+        // Back to login from login form
+        function backToLoginFromLogin() {
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('loginExistingBtn').classList.remove('hidden');
+            document.getElementById('createAccountBtn').classList.remove('hidden');
+        }
+
+        // Create a new account
+        function createAccount() {
+            const username = document.getElementById('newUsername').value;
+            const password = document.getElementById('newPassword').value;
+
+            if (!username || !password) {
+                showNotification('Please fill all fields', 'error');
+                return;
+            }
+
+            const existingUsers = JSON.parse(localStorage.getItem('users') || '{}');
+            if (existingUsers[username]) {
+                showNotification('Username already exists', 'error');
+                return;
+            }
+
+            const avatar = `https://i.pravatar.cc/150?u=${username}`;
+
+            const user = {
+                username,
+                password,
+                avatar,
+                highestLevel: 1,
+                createdAt: new Date().toISOString(),
+                followers: [],
+                following: [],
+                bio: '',
+                verified: false
+            };
+
+            existingUsers[username] = user;
+            localStorage.setItem('users', JSON.stringify(existingUsers));
+
+            currentUser = user;
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            loadUserData();
+            showScreen(mainMenu);
+            updateUI();
+            updateFollowSuggestions();
+
+            showNotification('Account created successfully!');
+        }
+
+        // Login user
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            if (!username || !password) {
+                showNotification('Please fill all fields', 'error');
+                return;
+            }
+
+            const existingUsers = JSON.parse(localStorage.getItem('users') || '{}');
+            const user = existingUsers[username];
+
+            if (!user || user.password !== password) {
+                showNotification('Invalid username or password', 'error');
+                return;
+            }
+
+            // Check if user is banned
+            const bannedUsers = JSON.parse(localStorage.getItem('bannedUsers') || '[]');
+            if (bannedUsers.includes(username)) {
+                showScreen(bannedScreen);
+                return;
+            }
+
+            currentUser = user;
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            loadUserData();
+            showScreen(mainMenu);
+            updateUI();
+            updateFollowSuggestions();
+
+            showNotification('Login successful!');
+        }
+
+        // Load user data
+        function loadUserData() {
+            if (!currentUser) return;
+
+            const stats = JSON.parse(localStorage.getItem(`userStats_${currentUser.username}`) || '{}');
+            userStats = {
+                totalQuestions: stats.totalQuestions || 0,
+                correctAnswers: stats.correctAnswers || 0
+            };
+
+            currentLevel = parseInt(localStorage.getItem(`userLevel_${currentUser.username}`)) || 1;
+        }
+
+        // Save user data
+        function saveUserData() {
+            if (!currentUser) return;
+
+            localStorage.setItem(`userStats_${currentUser.username}`, JSON.stringify(userStats));
+            localStorage.setItem(`userLevel_${currentUser.username}`, currentLevel.toString());
+
+            if (currentLevel > currentUser.highestLevel) {
+                currentUser.highestLevel = currentLevel;
+                const existingUsers = JSON.parse(localStorage.getItem('users') || '{}');
+                existingUsers[currentUser.username].highestLevel = currentLevel;
+                localStorage.setItem('users', JSON.stringify(existingUsers));
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            }
+        }
+
+        // Show logout confirmation
+        function showLogoutConfirmation() {
+            confirmationDialog.classList.add('show');
+        }
+
+        // Hide logout confirmation
+        function hideLogoutConfirmation() {
+            confirmationDialog.classList.remove('show');
+        }
+
+        // Logout user
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            hideLogoutConfirmation();
+            showScreen(loginScreen);
+        }
+
+        // Show search screen
+        function showSearchScreen() {
+            showScreen(searchScreen);
+            document.getElementById('searchInput').value = '';
+            document.getElementById('searchResults').innerHTML = '';
+        }
+
+        // Search users
+        function searchUsers() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const existingUsers = JSON.parse(localStorage.getItem('users') || '{}');
+            const resultsContainer = document.getElementById('searchResults');
+            
+            resultsContainer.innerHTML = '';
+
+            if (!searchTerm) {
+                resultsContainer.innerHTML = `<p>${texts.noUsersFound}</p>`;
+                return;
+            }
+
+            const matchingUsers = Object.values(existingUsers).filter(user => 
+                user.username.toLowerCase().includes(searchTerm) && user.username !== currentUser.username
+            );
+
+            if (matchingUsers.length === 0) {
+                resultsContainer.innerHTML = `<p>${texts.noUsersFound}</p>`;
+                return;
+            }
+
+            matchingUsers.forEach(user => {
+                const userCard = document.createElement('div');
+                userCard.className = 'user-card';
+                userCard.innerHTML = `
+                    <img src="${user.avatar}" class="avatar" alt="${user.username}">
+                    <div>
+                        <h4>${texts.user}: ${user.username}</h4>
+                        <p>${texts.levelReached} ${user.highestLevel}</p>
+                    </div>
+                `;
+                
+                userCard.addEventListener('click', function() {
+                    viewedProfile = user;
+                    showScreen(profileScreen);
+                    updateUI();
+                });
+                
+                resultsContainer.appendChild(userCard);
+            });
+        }
+
+        // Back to menu from search
+        function backToMenuFromSearch() {
+            showScreen(mainMenu);
+        }
+
+        // Back to search from profile
+        function backToSearchFromProfile() {
+            showScreen(searchScreen);
+        }
+
+        // Show edit profile screen
+        function showEditProfileScreen() {
+            document.getElementById('bioInput').value = currentUser.bio || '';
+            showScreen(editProfileScreen);
+        }
+
+        // Save bio
+        function saveBio() {
+            const bio = document.getElementById('bioInput').value;
+            currentUser.bio = bio;
+            
+            const existingUsers = JSON.parse(localStorage.getItem('users') || '{}');
+            existingUsers[currentUser.username].bio = bio;
+            localStorage.setItem('users', JSON.stringify(existingUsers));
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            
+            showNotification('Bio saved successfully!');
+            backToProfileFromEdit();
+        }
+
+        // Show admin access screen
+        function showAdminAccessScreen() {
+            showScreen(adminAccessScreen);
+        }
+
+        // Submit admin code
+        function submitAdminCode() {
+            const code = document.getElementById('adminCodeInput').value;
+            if (code === 'admin.device.deleting.editing0for') {
+                showScreen(adminPanelScreen);
+                loadAdminUsers();
+            } else {
+                showNotification('Invalid admin code', 'error');
+            }
+        }
+
+        // Back to edit from admin
+        function backToEditFromAdmin() {
+            showScreen(editProfileScreen);
+        }
+
+        // Back to edit from panel
+        function backToEditFromPanel() {
+            showScreen(editProfileScreen);
+        }
+
+        // Back to profile from edit
+        function backToProfileFromEdit() {
+            viewedProfile = currentUser;
+            showScreen(profileScreen);
+            updateUI();
+        }
+
+        // Load admin users
+        function loadAdminUsers(searchTerm = '') {
+            const existingUsers = JSON.parse(localStorage.getItem('users') || '{}');
+            const adminUsersList = document.getElementById('adminUsersList');
+            adminUsersList.innerHTML = '';
+
+            const users = Object.values(existingUsers).filter(user => 
+                user.username.toLowerCase().includes(searchTerm.toLowerCase())
+            );
+
+            if (users.length === 0) {
+                adminUsersList.innerHTML = '<p>No users found</p>';
+                return;
+            }
+
+            users.forEach(user => {
+                const userCard = document.createElement('div');
+                userCard.className = 'admin-user-card';
+                userCard.innerHTML = `
+                    <div class="user-info">
+                        <img src="${user.avatar}" class="avatar" alt="${user.username}">
+                        <div>
+                            <h4>${user.username}</h4>
+                            <p>Level: ${user.highestLevel || 1} | Followers: ${getFollowersCount(user.username)}</p>
+                            ${user.verified ? '<span style="color: #007bff;">✓ Verified</span>' : ''}
+                        </div>
+                    </div>
+                    <div class="admin-actions">
+                        <button class="btn btn-success btn-small verify-btn" data-username="${user.username}">Verify</button>
+                        <button class="btn btn-danger btn-small delete-btn" data-username="${user.username}">Delete</button>
+                    </div>
+                `;
+                
+                adminUsersList.appendChild(userCard);
+            });
+
+            // Add event listeners for admin actions
+            document.querySelectorAll('.verify-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const username = this.getAttribute('data-username');
+                    verifyUser(username);
+                });
+            });
+
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const username = this.getAttribute('data-username');
+                    deleteUser(username);
+                });
+            });
+        }
+
+        // Admin search users
+        function adminSearchUsers() {
+            const searchTerm = document.getElementById('adminSearchInput').value;
+            loadAdminUsers(searchTerm);
+        }
+
+        // Verify user
+        function verifyUser(username) {
+            const existingUsers = JSON.parse(localStorage.getItem('users') || '{}');
+            if (existingUsers[username]) {
+                existingUsers[username].verified = true;
+                localStorage.setItem('users', JSON.stringify(existingUsers));
+                
+                if (currentUser.username === username) {
+                    currentUser.verified = true;
+                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                }
+                
+                showNotification(`User ${username} verified successfully!`);
+                loadAdminUsers(document.getElementById('adminSearchInput').value);
+            }
+        }
+
+        // Delete user
+        function deleteUser(username) {
+            if (confirm(`Are you sure you want to permanently delete user ${username}? This action cannot be undone.`)) {
+                const existingUsers = JSON.parse(localStorage.getItem('users') || '{}');
+                delete existingUsers[username];
+                localStorage.setItem('users', JSON.stringify(existingUsers));
+                
+                // Add to banned users
+                const bannedUsers = JSON.parse(localStorage.getItem('bannedUsers') || '[]');
+                if (!bannedUsers.includes(username)) {
+                    bannedUsers.push(username);
+                    localStorage.setItem('bannedUsers', JSON.stringify(bannedUsers));
+                }
+                
+                showNotification(`User ${username} deleted successfully!`);
+                loadAdminUsers(document.getElementById('adminSearchInput').value);
+            }
+        }
+
+        // Show friends screen
+        function showFriendsScreen() {
+            showScreen(friendsScreen);
+            loadFriendsList();
+        }
+
+        // Load friends list
+        function loadFriendsList() {
+            const friendsList = document.getElementById('friendsList');
+            friendsList.innerHTML = '';
+
+            const messages = JSON.parse(localStorage.getItem('messages') || '{}');
+            const userMessages = messages[currentUser.username] || {};
+            
+            const friends = Object.keys(userMessages).filter(username => {
+                const existingUsers = JSON.parse(localStorage.getItem('users') || '{}');
+                return existingUsers[username] && userMessages[username].length > 0;
+            });
+
+            if (friends.length === 0) {
+                friendsList.innerHTML = '<p>No conversations yet</p>';
+                return;
+            }
+
+            // Sort friends by last message time
+            friends.sort((a, b) => {
+                const lastMessageA = userMessages[a][userMessages[a].length - 1]?.timestamp || 0;
+                const lastMessageB = userMessages[b][userMessages[b].length - 1]?.timestamp || 0;
+                return lastMessageB - lastMessageA;
+            });
+
+            friends.forEach(username => {
+                const existingUsers = JSON.parse(localStorage.getItem('users') || '{}');
+                const user = existingUsers[username];
+                const lastMessage = userMessages[username][userMessages[username].length - 1];
+                const lastMessageTime = new Date(lastMessage.timestamp).toLocaleTimeString();
+
+                const friendCard = document.createElement('div');
+                friendCard.className = 'friend-card';
+                friendCard.innerHTML = `
+                    <div class="friend-info">
+                        <img src="${user.avatar}" class="friend-avatar" alt="${user.username}">
+                        <div>
+                            <h4>${user.username} ${user.verified ? '✓' : ''}</h4>
+                            <p class="last-message">${lastMessage.text}</p>
+                        </div>
+                    </div>
+                    <div class="message-time">${lastMessageTime}</div>
+                `;
+                
+                friendCard.addEventListener('click', function() {
+                    startChatWithUser(user);
+                });
+                
+                friendsList.appendChild(friendCard);
+            });
+        }
+
+        // Back to menu from friends
+        function backToMenuFromFriends() {
+            showScreen(mainMenu);
+        }
+
+        // Start chat
+        function startChat() {
+            if (viewedProfile) {
+                startChatWithUser(viewedProfile);
+            }
+        }
+
+        // Start chat with user
+        function startChatWithUser(user) {
+            chatWithUser = user;
+            document.getElementById('chatUserName').textContent = user.username;
+            document.getElementById('chatHeaderName').textContent = user.username;
+            showScreen(chatScreen);
+            loadChatMessages();
+        }
+
+        // Load chat messages
+        function loadChatMessages() {
+            const chatMessages = document.getElementById('chatMessages');
+            chatMessages.innerHTML = '';
+
+            const messages = JSON.parse(localStorage.getItem('messages') || '{}');
+            const conversation = messages[currentUser.username]?.[chatWithUser.username] || [];
+
+            conversation.forEach(message => {
+                const messageElement = document.createElement('div');
+                messageElement.className = `message ${message.sender === currentUser.username ? 'sent' : 'received'}`;
+                messageElement.textContent = message.text;
+                chatMessages.appendChild(messageElement);
+            });
+
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Send message
+        function sendMessage() {
+            const chatInput = document.getElementById('chatInput');
+            const messageText = chatInput.value.trim();
+
+            if (!messageText) return;
+
+            const messages = JSON.parse(localStorage.getItem('messages') || '{}');
+            
+            // Initialize message structure if needed
+            if (!messages[currentUser.username]) {
+                messages[currentUser.username] = {};
+            }
+            if (!messages[chatWithUser.username]) {
+                messages[chatWithUser.username] = {};
+            }
+            if (!messages[currentUser.username][chatWithUser.username]) {
+                messages[currentUser.username][chatWithUser.username] = [];
+            }
+            if (!messages[chatWithUser.username][currentUser.username]) {
+                messages[chatWithUser.username][currentUser.username] = [];
+            }
+
+            const message = {
+                text: messageText,
+                sender: currentUser.username,
+                timestamp: Date.now()
+            };
+
+            // Add message to both users' conversations
+            messages[currentUser.username][chatWithUser.username].push(message);
+            messages[chatWithUser.username][currentUser.username].push(message);
+
+            localStorage.setItem('messages', JSON.stringify(messages));
+
+            // Clear input and reload messages
+            chatInput.value = '';
+            loadChatMessages();
+        }
+
+        // Back to friends from chat
+        function backToFriendsFromChat() {
+            showScreen(friendsScreen);
+            loadFriendsList();
+        }
+
+        // Start math test
+        function startTest() {
+            showScreen(testScreen);
+            currentQuestion = 1;
+            generateQuestion();
+            updateTestUI();
+        }
+
+        // Generate a math question with multiple operations
+        function generateQuestion() {
+            const difficulty = 1 + (currentLevel - 1) * 0.02;
+            
+            const operations = ['+', '-', '×', '÷'];
+            const numOperations = Math.min(2 + Math.floor(difficulty / 2), 4); // 2 to 4 operations based on level
+            
+            let expression = '';
+            let correctAnswer;
+            
+            // Generate a valid mathematical expression
+            do {
+                expression = '';
+                let currentValue = Math.floor(Math.random() * 10 * difficulty) + 1;
+                expression += currentValue;
+                
+                for (let i = 0; i < numOperations; i++) {
+                    const operation = operations[Math.floor(Math.random() * operations.length)];
+                    let nextValue;
+                    
+                    switch(operation) {
+                        case '+':
+                            nextValue = Math.floor(Math.random() * 10 * difficulty) + 1;
+                            break;
+                        case '-':
+                            nextValue = Math.floor(Math.random() * currentValue) + 1;
+                            break;
+                        case '×':
+                            nextValue = Math.floor(Math.random() * 5 * difficulty) + 1;
+                            break;
+                        case '÷':
+                            const divisors = this.getDivisors(currentValue);
+                            nextValue = divisors[Math.floor(Math.random() * divisors.length)] || 1;
+                            break;
+                    }
+                    
+                    expression += ` ${operation} ${nextValue}`;
+                    
+                    // Calculate current value for next operation
+                    switch(operation) {
+                        case '+': currentValue += nextValue; break;
+                        case '-': currentValue -= nextValue; break;
+                        case '×': currentValue *= nextValue; break;
+                        case '÷': currentValue /= nextValue; break;
+                    }
+                }
+                
+                correctAnswer = Math.round(currentValue * 100) / 100; // Round to 2 decimal places
+            } while (!isFinite(correctAnswer) || correctAnswer <= 0 || !Number.isInteger(correctAnswer));
+            
+            const answers = [correctAnswer];
+            while (answers.length < 4) {
+                const variation = Math.random() < 0.5 ? -1 : 1;
+                const wrongAnswer = correctAnswer + variation * (Math.floor(Math.random() * 5) + 1);
+                if (wrongAnswer !== correctAnswer && !answers.includes(wrongAnswer) && wrongAnswer > 0) {
+                    answers.push(wrongAnswer);
+                }
+            }
+            
+            // Shuffle answers
+            for (let i = answers.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [answers[i], answers[j]] = [answers[j], answers[i]];
+            }
+            
+            currentQuestionData = {
+                question: `${expression} = ?`,
+                answers: answers,
+                correctAnswer: correctAnswer,
+                explanation: `Solve step by step: ${expression}. Remember to follow the order of operations (PEMDAS/BODMAS).`
+            };
+            
+            displayQuestion();
+        }
+
+        // Helper function to get divisors of a number
+        function getDivisors(num) {
+            const divisors = [];
+            for (let i = 1; i <= num; i++) {
+                if (num % i === 0) {
+                    divisors.push(i);
+                }
+            }
+            return divisors;
+        }
+
+        // Display the current question
+        function displayQuestion() {
+            document.getElementById('mathQuestion').textContent = currentQuestionData.question;
+            
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            currentQuestionData.answers.forEach((answer, index) => {
+                const option = document.createElement('div');
+                option.className = 'option';
+                option.textContent = answer;
+                option.dataset.value = answer;
+                option.addEventListener('click', selectAnswer);
+                optionsContainer.appendChild(option);
+            });
+            
+            document.getElementById('explanation').classList.add('hidden');
+            document.getElementById('nextQuestionBtn').classList.add('hidden');
+        }
+
+        // Select an answer
+        function selectAnswer(event) {
+            const selectedOption = event.target;
+            const selectedValue = parseFloat(selectedOption.dataset.value);
+            const isCorrect = selectedValue === currentQuestionData.correctAnswer;
+            
+            document.querySelectorAll('.option').forEach(option => {
+                option.style.pointerEvents = 'none';
+                if (parseFloat(option.dataset.value) === currentQuestionData.correctAnswer) {
+                    option.classList.add('correct');
+                } else if (option === selectedOption && !isCorrect) {
+                    option.classList.add('incorrect');
+                }
+            });
+            
+            userStats.totalQuestions++;
+            if (isCorrect) {
+                userStats.correctAnswers++;
+                showNotification(texts.correct);
+            } else {
+                showNotification(texts.incorrect, 'error');
+            }
+            
+            const explanationElement = document.getElementById('explanation');
+            explanationElement.textContent = `${texts.explanation} ${currentQuestionData.explanation}`;
+            explanationElement.classList.remove('hidden');
+            
+            document.getElementById('nextQuestionBtn').classList.remove('hidden');
+            
+            saveUserData();
+        }
+
+        // Move to next question
+        function nextQuestion() {
+            currentQuestion++;
+            
+            if (currentQuestion > 5) {
+                currentLevel++;
+                currentQuestion = 1;
+                showNotification(`Congratulations! You completed level ${currentLevel - 1}`);
+            }
+            
+            generateQuestion();
+            updateTestUI();
+        }
+
+        // Update test UI
+        function updateTestUI() {
+            document.getElementById('levelNumber').textContent = currentLevel;
+            document.getElementById('questionNumber').textContent = currentQuestion;
+            document.getElementById('questionProgress').style.width = `${(currentQuestion - 1) * 20}%`;
+        }
+
+        // Back to menu from test
+        function backToMenuFromTest() {
+            showScreen(mainMenu);
+            updateUI();
+        }
+
+        // Show notification
+        function showNotification(message, type = 'success') {
+            notification.textContent = message;
+            notification.className = 'notification';
+            
+            if (type === 'error') {
+                notification.classList.add('error');
+            }
+            
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Follow system
+        function setupFollowSystem() {
+            const existingUsers = JSON.parse(localStorage.getItem('users') || '{}');
+            Object.values(existingUsers).forEach(user => {
+                if (!user.followers) user.followers = [];
+                if (!user.following) user.following = [];
+            });
+            localStorage.setItem('users', JSON.stringify(existingUsers));
+        }
+
+        function followUser(targetUsername) {
+            if (!currentUser || currentUser.username === targetUsername) return;
+
+            const existingUsers = JSON.parse(localStorage.getItem('users') || '{}');
+            
+            if (!existingUsers[currentUser.username].following.includes(targetUsername)) {
+                existingUsers[currentUser.username].following.push(targetUsername);
+            }
+            
+            if (!existingUsers[targetUsername].followers.includes(currentUser.username)) {
+                existingUsers[targetUsername].followers.push(currentUser.username);
+            }
+            
+            localStorage.setItem('users', JSON.stringify(existingUsers));
+            
+            currentUser = existingUsers[currentUser.username];
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            
+            showNotification(texts.followSuccess);
+        }
+
+        function unfollowUser(targetUsername) {
+            if (!currentUser) return;
+
+            const existingUsers = JSON.parse(localStorage.getItem('users') || '{}');
+            
+            existingUsers[currentUser.username].following = 
+                existingUsers[currentUser.username].following.filter(user => user !== targetUsername);
+            
+            existingUsers[targetUsername].followers = 
+                existingUsers[targetUsername].followers.filter(user => user !== currentUser.username);
+            
+            localStorage.setItem('users', JSON.stringify(existingUsers));
+            
+            currentUser = existingUsers[currentUser.username];
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            
+            showNotification(texts.unfollowSuccess);
+        }
+
+        function isFollowing(targetUsername) {
+            if (!currentUser) return false;
+            return currentUser.following && currentUser.following.includes(targetUsername);
+        }
+
+        function getFollowers(username) {
+            const existingUsers = JSON.parse(localStorage.getItem('users') || '{}');
+            const user = existingUsers[username];
+            return user && user.followers ? user.followers : [];
+        }
+
+        function getFollowersCount(username) {
+            return getFollowers(username).length;
+        }
+
+        function getFollowingCount(username) {
+            const existingUsers = JSON.parse(localStorage.getItem('users') || '{}');
+            const user = existingUsers[username];
+            return user && user.following ? user.following.length : 0;
+        }
+
+        function getFollowSuggestions() {
+            const existingUsers = JSON.parse(localStorage.getItem('users') || '{}');
+            const currentUsername = currentUser.username;
+            
+            const suggestions = Object.values(existingUsers).filter(user => 
+                user.username !== currentUsername && 
+                !isFollowing(user.username)
+            );
+            
+            return suggestions.sort(() => Math.random() - 0.5).slice(0, 5);
+        }
+
+        function updateFollowSuggestions() {
+            const suggestions = getFollowSuggestions();
+            const suggestionsList = document.getElementById('suggestionsList');
+            suggestionsList.innerHTML = '';
+
+            if (suggestions.length === 0) {
+                suggestionsList.innerHTML = '<p>No suggestions available at the moment</p>';
+                return;
+            }
+
+            suggestions.forEach(user => {
+                const suggestionCard = document.createElement('div');
+                suggestionCard.className = 'suggestion-card';
+                suggestionCard.innerHTML = `
+                    <div class="suggestion-info">
+                        <img src="${user.avatar}" class="suggestion-avatar" alt="${user.username}">
+                        <div>
+                            <h4>${user.username}</h4>
+                            <p>Level: ${user.highestLevel || 1}</p>
+                        </div>
+                    </div>
+                    <button class="btn btn-small suggestion-btn" data-username="${user.username}">
+                        ${texts.follow}
+                    </button>
+                `;
+                suggestionsList.appendChild(suggestionCard);
+            });
+
+            document.querySelectorAll('.suggestion-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const username = this.getAttribute('data-username');
+                    followUser(username);
+                    this.textContent = texts.followingStatus;
+                    this.classList.add('following');
+                    this.disabled = true;
+                    updateMainMenuFollowStats();
+                    updateFollowSuggestions();
+                });
+            });
+        }
+
+        function showMyFollowers() {
+            const existingUsers = JSON.parse(localStorage.getItem('users') || '{}');
+            const followersList = document.getElementById('followersList');
+            followersList.innerHTML = '';
+
+            const followers = currentUser.followers || [];
+            
+            if (followers.length === 0) {
+                followersList.innerHTML = `<p>${texts.noFollowers}</p>`;
+            } else {
+                followers.forEach(username => {
+                    const user = existingUsers[username];
+                    if (user) {
+                        const userCard = document.createElement('div');
+                        userCard.className = 'user-card';
+                        userCard.innerHTML = `
+                            <img src="${user.avatar}" class="avatar" alt="${user.username}">
+                            <div>
+                                <h4>${user.username}</h4>
+                                <p>Level: ${user.highestLevel || 1}</p>
+                            </div>
+                        `;
+                        userCard.addEventListener('click', function() {
+                            viewedProfile = user;
+                            showScreen(profileScreen);
+                            updateUI();
+                        });
+                        followersList.appendChild(userCard);
+                    }
+                });
+            }
+
+            showScreen(followersScreen);
+        }
+
+        function showMyFollowing() {
+            const existingUsers = JSON.parse(localStorage.getItem('users') || '{}');
+            const followingList = document.getElementById('followingList');
+            followingList.innerHTML = '';
+
+            const following = currentUser.following || [];
+            
+            if (following.length === 0) {
+                followingList.innerHTML = `<p>${texts.noFollowing}</p>`;
+            } else {
+                following.forEach(username => {
+                    const user = existingUsers[username];
+                    if (user) {
+                        const userCard = document.createElement('div');
+                        userCard.className = 'user-card';
+                        userCard.innerHTML = `
+                            <img src="${user.avatar}" class="avatar" alt="${user.username}">
+                            <div>
+                                <h4>${user.username}</h4>
+                                <p>Level: ${user.highestLevel || 1}</p>
+                            </div>
+                        `;
+                        userCard.addEventListener('click', function() {
+                            viewedProfile = user;
+                            showScreen(profileScreen);
+                            updateUI();
+                        });
+                        followingList.appendChild(userCard);
+                    }
+                });
+            }
+
+            showScreen(followingScreen);
+        }
+
+        function showProfileFollowers() {
+            if (!viewedProfile) return;
+            
+            const existingUsers = JSON.parse(localStorage.getItem('users') || '{}');
+            const followersList = document.getElementById('followersList');
+            followersList.innerHTML = '';
+
+            const followers = viewedProfile.followers || [];
+            
+            if (followers.length === 0) {
+                followersList.innerHTML = `<p>${texts.noFollowers}</p>`;
+            } else {
+                followers.forEach(username => {
+                    const user = existingUsers[username];
+                    if (user) {
+                        const userCard = document.createElement('div');
+                        userCard.className = 'user-card';
+                        userCard.innerHTML = `
+                            <img src="${user.avatar}" class="avatar" alt="${user.username}">
+                            <div>
+                                <h4>${user.username}</h4>
+                                <p>Level: ${user.highestLevel || 1}</p>
+                            </div>
+                        `;
+                        userCard.addEventListener('click', function() {
+                            viewedProfile = user;
+                            showScreen(profileScreen);
+                            updateUI();
+                        });
+                        followersList.appendChild(userCard);
+                    }
+                });
+            }
+
+            showScreen(followersScreen);
+        }
+
+        function showProfileFollowing() {
+            if (!viewedProfile) return;
+            
+            const existingUsers = JSON.parse(localStorage.getItem('users') || '{}');
+            const followingList = document.getElementById('followingList');
+            followingList.innerHTML = '';
+
+            const following = viewedProfile.following || [];
+            
+            if (following.length === 0) {
+                followingList.innerHTML = `<p>${texts.noFollowing}</p>`;
+            } else {
+                following.forEach(username => {
+                    const user = existingUsers[username];
+                    if (user) {
+                        const userCard = document.createElement('div');
+                        userCard.className = 'user-card';
+                        userCard.innerHTML = `
+                            <img src="${user.avatar}" class="avatar" alt="${user.username}">
+                            <div>
+                                <h4>${user.username}</h4>
+                                <p>Level: ${user.highestLevel || 1}</p>
+                            </div>
+                        `;
+                        userCard.addEventListener('click', function() {
+                            viewedProfile = user;
+                            showScreen(profileScreen);
+                            updateUI();
+                        });
+                        followingList.appendChild(userCard);
+                    }
+                });
+            }
+
+            showScreen(followingScreen);
+        }
+
+        // Initialize the app when the page loads
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
